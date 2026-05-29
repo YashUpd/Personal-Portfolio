@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Professional Manifesto | Yash Upadhyay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#ffffff",
+                    "surface-container-low": "#1c1b1b",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "on-tertiary-container": "#636565",
+                    "primary-container": "#e2e2e2",
+                    "inverse-surface": "#e5e2e1",
+                    "outline": "#8e9192",
+                    "surface": "#141313",
+                    "surface-bright": "#3a3939",
+                    "on-secondary": "#1000a9",
+                    "on-primary": "#2f3131",
+                    "on-secondary-fixed": "#07006c",
+                    "on-surface": "#e5e2e1",
+                    "secondary-container": "#3131c0",
+                    "text-muted": "#A1A1AA",
+                    "surface-container-lowest": "#0e0e0e",
+                    "error-container": "#93000a",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "on-background": "#e5e2e1",
+                    "bg-elevated": "#161616",
+                    "surface-tint": "#c6c6c7",
+                    "surface-container-highest": "#353434",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "secondary": "#c0c1ff",
+                    "surface-dim": "#141313",
+                    "border-subtle": "#1F1F1F",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-container": "#201f1f",
+                    "on-primary-container": "#636565",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "background": "#141313",
+                    "on-tertiary": "#2f3131",
+                    "error": "#ffb4ab",
+                    "primary": "#ffffff",
+                    "outline-variant": "#444748",
+                    "on-surface-variant": "#c4c7c8",
+                    "on-primary-fixed-variant": "#454747",
+                    "accent-glow": "rgba(99, 102, 241, 0.15)",
+                    "on-secondary-container": "#b0b2ff",
+                    "tertiary-container": "#e2e2e2",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-fixed": "#1a1c1c",
+                    "bg-surface": "#0A0A0A",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-variant": "#353434",
+                    "surface-container-high": "#2a2a2a",
+                    "bg-base": "#000000",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "secondary-fixed": "#e1e0ff",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#5d5f5f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "section-gap": "160px",
+                    "margin-mobile": "20px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "label-caps": [
+                            "Geist"
+                    ],
+                    "label-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-xl": [
+                            "Geist"
+                    ],
+                    "body-lg": [
+                            "Geist"
+                    ],
+                    "body-md": [
+                            "Geist"
+                    ],
+                    "headline-xl-mobile": [
+                            "Geist"
+                    ],
+                    "headline-lg": [
+                            "Geist"
+                    ]
+            },
+            "fontSize": {
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-mono": [
+                            "13px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-xl": [
+                            "64px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-xl-mobile": [
+                            "40px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .grid-bg {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+        .timeline-spine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2) 10%, rgba(255,255,255,0.2) 90%, transparent);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .timeline-spine::before {
+                left: 20px;
+                transform: none;
+            }
+        }
+        
+        /* Subtle trace line animation */
+        .trace-glow {
+            position: absolute;
+            width: 3px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.8), transparent);
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            opacity: 0;
+            z-index: 1;
+            transition: top 0.1s ease-out;
+        }
+        @media (max-width: 768px) {
+             .trace-glow {
+                 left: 20px;
+                 transform: translateX(-1px); /* alignment fix */
+             }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-x-hidden min-h-screen grid-bg relative selection:bg-primary selection:text-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-8 py-4 max-w-container-max mx-auto left-0 right-0">
+<div class="font-label-mono text-label-mono font-bold tracking-tighter text-primary">SDE_PORTFOLIO</div>
+<div class="hidden md:flex gap-stack-lg items-center">
+<a class="font-label-mono text-label-mono text-text-muted hover:text-primary transition-colors duration-150" href="#">STAL</a>
+<a class="font-label-mono text-label-mono text-primary border-b border-primary pb-1 opacity-70 transition-opacity" href="#">MANIFESTO</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-primary transition-colors duration-150" href="#">SYSTEMS</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-primary transition-colors duration-150" href="#">CONTACT</a>
+</div>
+<button class="hidden md:block font-label-mono text-label-mono text-background bg-primary px-4 py-2 rounded-DEFAULT hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-150">
+            RESUME.SYS
+        </button>
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<!-- Header Section -->
+<header class="pt-32 pb-16 px-gutter max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col items-center text-center gap-stack-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-mono text-label-mono text-text-muted">SYSTEM.STATE: ACTIVE</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl md:font-headline-xl md:text-headline-xl tracking-tight text-primary">Professional Manifesto</h1>
+<p class="font-body-lg text-body-lg text-text-muted max-w-2xl mt-4">
+                Execution logs and system architecture of my professional journey. Focused on scalable engineering, deep learning, and robust system design.
+            </p>
+</div>
+</header>
+<!-- Main Content: Timeline -->
+<main class="max-w-container-max mx-auto px-gutter pb-section-gap relative z-10">
+<!-- Document Reference -->
+<div class="mb-section-gap flex justify-center">
+<div class="relative group p-1 rounded-xl bg-linear-to-b from-white/10 to-transparent inline-block">
+<div class="bg-surface-container-low rounded-lg overflow-hidden border border-border-subtle p-stack-md flex items-center gap-stack-md backdrop-blur-xl">
+<div class="w-16 h-20 bg-surface-container rounded border border-white/5 overflow-hidden shrink-0 relative">
+<div class="absolute inset-0 bg-cover bg-top opacity-50 filter grayscale" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfj7sW_PQrxRNoSAK2FD73jJeP1NfsSx6qbdzvBNc0kSeQeVkfLzr6wk7ut4HsLT74dh6ibSdC7rP_BjeHl6mbC3gRnuCQiKnsiKDrj4P_UcURB4wyp7EfoWSVp0EWTygPKtDFU1Ob4FoTB9nhFDP2ggzip6TN9h4ldDvRYtP0EAfjD311OM7w6dy_atBBRw9JXgRgW-iBswvRYDJzHksCBGFDGnNr9EVCZgCQBhv6lMj7lTUKxxsg8v6sKgxLXauLSlOhq7r3JoIs')"></div>
+<div class="absolute inset-0 bg-linear-to-t from-surface to-transparent"></div>
+</div>
+<div>
+<div class="font-label-mono text-label-mono text-text-muted mb-1">SOURCE_DATA</div>
+<div class="font-body-md text-body-md text-primary font-medium">Yash_Upadhyay_Resume.pdf</div>
+<a class="font-label-mono text-label-mono text-primary opacity-70 hover:opacity-100 flex items-center gap-1 mt-2 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[14px]">download</span> EXTRACT_FILE
+                        </a>
+</div>
+</div>
+</div>
+</div>
+<div class="relative timeline-spine py-10" id="timeline-container">
+<div class="trace-glow" id="trace-glow"></div>
+<!-- Node 1: Mobile App Dev Intern -->
+<div class="relative flex flex-col md:flex-row justify-between items-center md:items-start w-full mb-section-gap group timeline-node">
+<!-- Left Side: Metric HUDs -->
+<div class="w-full md:w-5/12 md:text-right pr-0 md:pr-10 mb-8 md:mb-0 relative">
+<div class="md:absolute right-0 top-0 w-full md:w-auto flex flex-row md:flex-col gap-4 justify-start md:justify-end md:pr-10 z-10 pl-12 md:pl-0">
+<!-- Metric Panel 1 -->
+<div class="bg-surface/60 backdrop-blur-md border border-white/10 rounded-lg p-4 w-32 shrink-0 transition-all duration-300 group-hover:border-white/30 group-hover:bg-surface/80">
+<div class="font-label-mono text-label-mono text-text-muted mb-2 flex items-center justify-between">
+                                 DEV_TIME
+                                 <span class="material-symbols-outlined text-[12px] text-primary">arrow_downward</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary">30%</div>
+<div class="w-full bg-surface-container h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[70%] rounded-full opacity-50"></div>
+</div>
+</div>
+<!-- Metric Panel 2 -->
+<div class="bg-surface/60 backdrop-blur-md border border-white/10 rounded-lg p-4 w-32 shrink-0 transition-all duration-300 group-hover:border-white/30 group-hover:bg-surface/80 md:-ml-8 mt-0 md:mt-4">
+<div class="font-label-mono text-label-mono text-text-muted mb-2 flex items-center justify-between">
+                                 LATENCY
+                                 <span class="material-symbols-outlined text-[12px] text-primary">arrow_downward</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary">22%</div>
+<div class="w-full bg-surface-container h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[78%] rounded-full opacity-50"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Node Marker -->
+<div class="absolute left-5 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-background border-2 border-primary rounded-full z-20 group-hover:bg-primary transition-colors duration-300 shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:shadow-[0_0_15px_rgba(255,255,255,0.5)]"></div>
+<!-- Right Side: Content -->
+<div class="w-full md:w-5/12 pl-12 md:pl-10 relative">
+<div class="bg-surface-container-low/50 backdrop-blur-xl border border-white/5 rounded-xl p-6 transition-all duration-300 hover:border-white/20 hover:bg-surface-container-low/80 relative overflow-hidden group-hover:transform group-hover:translate-x-2">
+<!-- Decorative top highlight -->
+<div class="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="font-label-mono text-label-mono text-text-muted mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                            JUN 2025 - AUG 2025
+                        </div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-1">Mobile App Dev Intern</h3>
+<div class="font-body-md text-body-md text-text-muted mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">business</span>
+                            @ USTART
+                        </div>
+<div class="space-y-4 font-body-md text-body-md text-on-surface">
+<p class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-muted mt-1 shrink-0">commit</span>
+                                Engineered and implemented <span class="text-primary font-medium">75% of application screens</span>, establishing core visual language and interaction patterns.
+                            </p>
+<p class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-muted mt-1 shrink-0">commit</span>
+                                Architected reusable UI components, driving a <span class="text-primary font-medium">30% reduction in overall development time</span> for subsequent feature rollouts.
+                            </p>
+<p class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-text-muted mt-1 shrink-0">commit</span>
+                                Optimized state management and API integration layers, resulting in a <span class="text-primary font-medium">22% decrease in perceived latency</span>.
+                            </p>
+</div>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-text-muted">Flutter</span>
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-text-muted">Dart</span>
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-text-muted">State Management</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Node 2: Education -->
+<div class="relative flex flex-col md:flex-row justify-between items-center md:items-start w-full group timeline-node">
+<!-- Left Side: Content (Flipped for alternating layout on desktop) -->
+<div class="w-full md:w-5/12 md:text-right pr-0 md:pr-10 mb-8 md:mb-0 order-2 md:order-1 pl-12 md:pl-0 mt-8 md:mt-0">
+<div class="bg-surface-container-low/50 backdrop-blur-xl border border-white/5 rounded-xl p-6 transition-all duration-300 hover:border-white/20 hover:bg-surface-container-low/80 relative overflow-hidden group-hover:transform md:group-hover:-translate-x-2">
+<div class="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-white/20 to-transparent"></div>
+<div class="font-label-mono text-label-mono text-text-muted mb-2 flex items-center md:justify-end gap-2">
+<span class="material-symbols-outlined text-[14px]">school</span>
+                            2023 - 2027
+                        </div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-1">B.Tech CSE Student</h3>
+<div class="font-body-md text-body-md text-text-muted mb-6 flex items-center md:justify-end gap-2">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+                            @ BML Munjal University
+                        </div>
+<div class="space-y-4 font-body-md text-body-md text-on-surface text-left md:text-right flex flex-col md:items-end">
+<div class="bg-white/5 border border-white/10 rounded-lg p-3 inline-block mb-2">
+<div class="font-label-mono text-label-mono text-text-muted mb-1 text-left">CURRENT_CGPA</div>
+<div class="font-headline-lg text-headline-lg text-primary">7.64</div>
+</div>
+<p>
+                                Comprehensive study of computer science fundamentals with specialized focus tracks.
+                            </p>
+</div>
+<div class="mt-6 flex flex-wrap gap-2 md:justify-end">
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-text-muted">Artificial Intelligence</span>
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-text-muted">Full-Stack Dev</span>
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-text-muted">OOP</span>
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-text-muted">System Design</span>
+</div>
+</div>
+</div>
+<!-- Center Node Marker -->
+<div class="absolute left-5 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-background border-2 border-primary rounded-full z-20 group-hover:bg-primary transition-colors duration-300 shadow-[0_0_10px_rgba(255,255,255,0)] group-hover:shadow-[0_0_15px_rgba(255,255,255,0.5)] order-1 md:order-2 top-0 md:top-auto"></div>
+<!-- Right Side: Empty for spacing on desktop -->
+<div class="w-full md:w-5/12 pl-12 md:pl-10 order-3 hidden md:block">
+<!-- Tech stack visual representation -->
+<div class="grid grid-cols-2 gap-4 opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+<div class="border border-white/10 rounded-lg p-4 bg-surface/30 backdrop-blur-sm flex flex-col items-center justify-center gap-2 aspect-square">
+<span class="material-symbols-outlined text-[32px] text-text-muted">data_object</span>
+<span class="font-label-mono text-label-mono text-[10px] text-text-muted">DATA_STRUCTURES</span>
+</div>
+<div class="border border-white/10 rounded-lg p-4 bg-surface/30 backdrop-blur-sm flex flex-col items-center justify-center gap-2 aspect-square mt-8">
+<span class="material-symbols-outlined text-[32px] text-text-muted">memory</span>
+<span class="font-label-mono text-label-mono text-[10px] text-text-muted">ALGORITHMS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg border-t border-white/5 bg-background mt-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-container-max mx-auto gap-stack-md">
+<div class="font-label-mono text-label-mono text-primary">© 2024 CORE_SYSTEMS. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-stack-md">
+<a class="font-label-mono text-label-mono text-text-muted hover:text-primary transition-colors duration-200" href="#">GITHUB</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-primary transition-colors duration-200" href="#">LINKEDIN</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-primary transition-colors duration-200" href="#">SOURCE</a>
+</div>
+</div>
+</footer>
+<script>
+        // Interactive trace line logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const traceGlow = document.getElementById('trace-glow');
+            const container = document.getElementById('timeline-container');
+            
+            if (traceGlow && container) {
+                window.addEventListener('scroll', () => {
+                    const rect = container.getBoundingClientRect();
+                    const containerTop = rect.top;
+                    const containerHeight = rect.height;
+                    const windowHeight = window.innerHeight;
+                    
+                    // Calculate how far down the container we've scrolled
+                    // Start glow when container enters viewport, end when it leaves
+                    let scrollPercent = 0;
+                    
+                    if (containerTop < windowHeight && containerTop > -containerHeight) {
+                        // Element is in viewport
+                        const scrolledIntoView = windowHeight - containerTop;
+                        const totalScrollable = containerHeight + windowHeight;
+                        scrollPercent = Math.max(0, Math.min(1, scrolledIntoView / totalScrollable));
+                        
+                        // Map percentage to pixels within container
+                        const glowPosition = scrollPercent * containerHeight;
+                        
+                        traceGlow.style.opacity = '1';
+                        traceGlow.style.top = `${glowPosition}px`;
+                    } else {
+                        traceGlow.style.opacity = '0';
+                    }
+                });
+            }
+        });
+    </script>
+</body></html>

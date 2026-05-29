@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yash Upadhyay - AI &amp; Full Stack Developer</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Geist & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed": "#07006c",
+                        "bg-elevated": "#161616",
+                        "on-tertiary-container": "#636565",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface-variant": "#353434",
+                        "bg-surface": "#0A0A0A",
+                        "secondary-container": "#3131c0",
+                        "on-secondary-container": "#b0b2ff",
+                        "outline-variant": "#444748",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#c6c6c7",
+                        "outline": "#8e9192",
+                        "tertiary": "#ffffff",
+                        "surface-dim": "#141313",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface": "#e5e2e1",
+                        "primary-container": "#e2e2e2",
+                        "border-subtle": "#1F1F1F",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "text-muted": "#A1A1AA",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary": "#1000a9",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary": "#2f3131",
+                        "accent-glow": "rgba(99, 102, 241, 0.15)",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#e2e2e2",
+                        "background": "#141313",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-primary": "#2f3131",
+                        "inverse-primary": "#5d5f5f",
+                        "bg-base": "#000000",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#636565",
+                        "surface": "#141313",
+                        "secondary": "#c0c1ff",
+                        "surface-container-highest": "#353434",
+                        "on-primary-fixed-variant": "#454747",
+                        "on-background": "#e5e2e1",
+                        "primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "section-gap": "160px",
+                        "container-max": "1200px",
+                        "stack-md": "16px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Geist"],
+                        "label-mono": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-xl-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "label-mono": ["13px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "headline-xl-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Grid Background Pattern */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        /* Subtle Glow Effects */
+        .glow-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Animation Classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Component -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-white/10 flat no shadows">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-20">
+<!-- Brand -->
+<a class="font-label-mono text-body-md font-bold tracking-tighter text-primary" href="#">
+                ENGINEER_CORE
+            </a>
+<!-- Navigation Links (Web) -->
+<div class="hidden md:flex items-center gap-gutter font-label-mono text-label-mono uppercase tracking-widest">
+<a class="text-text-muted hover:text-primary transition-colors duration-200 hover:bg-white/5 transition-all duration-150 px-2 py-1 rounded-DEFAULT active:scale-95 transition-transform" href="#about">STAL</a>
+<a class="text-text-muted hover:text-primary transition-colors duration-200 hover:bg-white/5 transition-all duration-150 px-2 py-1 rounded-DEFAULT active:scale-95 transition-transform" href="#manifesto">MANIFESTO</a>
+<a class="text-primary font-bold border-b border-primary pb-1 hover:bg-white/5 transition-all duration-150 px-2 py-1 active:scale-95 transition-transform" href="#systems">SYSTEMS</a>
+<a class="text-text-muted hover:text-primary transition-colors duration-200 hover:bg-white/5 transition-all duration-150 px-2 py-1 rounded-DEFAULT active:scale-95 transition-transform" href="#contact">CONTACT</a>
+</div>
+<!-- Trailing Action -->
+<a class="font-label-mono text-label-mono uppercase tracking-widest text-bg-base bg-primary px-4 py-2 rounded-DEFAULT hover:bg-white/90 transition-colors duration-200 active:scale-95 transition-transform border border-primary" href="#">
+                RESUME.SYS
+            </a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="relative pt-20">
+<!-- Global Background Effects -->
+<div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+<div class="glow-overlay z-0"></div>
+<!-- HERO SECTION -->
+<section class="relative z-10 min-h-[90vh] flex items-center max-w-container-max mx-auto px-gutter py-section-gap">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter w-full">
+<!-- Left Content: Typography & Details -->
+<div class="col-span-1 lg:col-span-6 flex flex-col justify-center space-y-stack-lg z-10">
+<!-- Status Indicator -->
+<div class="flex items-center gap-2 font-label-mono text-label-caps text-text-muted fade-in-up"><span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span><span class="">UP_TIME: 99.9%</span><span class="mx-2 opacity-30">|</span><span class="">SYSTEM_ID: 0x8F9A</span><span class="mx-2 opacity-30">|</span><span class="">MEM: 1.2GB/16GB</span><span class="mx-2 opacity-30">|</span><span class="">LATENCY: 14MS</span><span class="mx-2 opacity-30">|</span><span class="">LOSS: 0.00%</span></div>
+<!-- Main Headline -->
+<div class="space-y-4 fade-in-up delay-100">
+<h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary">
+                            YASH UPADHYAY
+                        </h1>
+<p class="font-body-lg text-body-lg text-text-muted max-w-xl">
+                            B.Tech Computer Science and Engineering Student (2027). Building intelligent, scalable applications with a focus on AI and full-stack development.
+                        </p>
+</div>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center gap-stack-sm fade-in-up delay-200">
+<a class="font-label-mono text-label-mono bg-primary text-bg-base px-6 py-3 rounded-DEFAULT hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all duration-150" href="#linkedin">
+                            LINKEDIN
+                        </a>
+<a class="font-label-mono text-label-mono border border-border-subtle bg-transparent text-primary px-6 py-3 rounded-DEFAULT hover:bg-white/5 transition-colors duration-150" href="#portfolio">
+                            PORTFOLIO
+                        </a>
+</div><div class="mt-8 flex flex-col gap-3 fade-in-up delay-300"><p class="font-label-mono text-[10px] text-text-muted tracking-widest uppercase">Active_Nodes // Stack_Status</p><div class="flex gap-2"> <div class="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded bg-white/5"> <span class="w-1 h-1 rounded-full bg-blue-400"></span> <span class="font-label-mono text-[11px] text-primary">AI_MODELS</span> </div> <div class="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded bg-white/5"> <span class="w-1 h-1 rounded-full bg-purple-400"></span> <span class="font-label-mono text-[11px] text-primary">REACT_NATIVE</span> </div> <div class="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded bg-white/5"> <span class="w-1 h-1 rounded-full bg-emerald-400"></span> <span class="font-label-mono text-[11px] text-primary">NODE_BACKEND</span> </div> </div></div>
+</div>
+<!-- Right Content: Technical Visualization Container -->
+<div class="col-span-1 lg:col-span-6 h-[400px] lg:h-auto min-h-[500px] relative rounded-xl border border-border-subtle bg-surface-container-low/50 backdrop-blur-md overflow-hidden fade-in-up delay-300">
+<!-- Top Bar of Container -->
+<div class="h-8 border-b border-border-subtle bg-surface-container-high/50 flex items-center px-4 justify-between relative z-20">
+<div class="flex gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-border-subtle"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-border-subtle"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-border-subtle"></div>
+</div>
+<span class="font-label-mono text-label-caps text-text-muted">viz_engine_v1.2.0</span>
+</div>
+<!-- Visualization Canvas -->
+<div class="absolute inset-0 top-8 bg-surface-container-low/20">
+<div class="w-full h-full relative cursor-crosshair" id="three-container">
+<!-- Radial gradient overlay to soften edges -->
+<div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at center, transparent 0%, #0e0e0e 120%);"></div>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 font-label-mono text-[9px] text-text-muted/60 pointer-events-none flex flex-col gap-1 z-20">
+<span id="stat-x">X: 0.00</span>
+<span id="stat-y">Y: 0.00</span>
+<span id="stat-z">Z: 30.00</span>
+</div>
+<div class="absolute bottom-4 right-4 font-label-mono text-[9px] text-text-muted/60 pointer-events-none text-right flex flex-col gap-1 z-20">
+<span id="stat-fps">FPS: 60.00</span>
+<span id="stat-vert">VERT_COUNT: 0</span>
+<span>DRAW_CALLS: 2</span>
+</div></div>
+</div>
+</section>
+<!-- ABOUT SECTION -->
+<section class="relative z-10 max-w-container-max mx-auto px-gutter py-section-gap border-t border-border-subtle" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-stack-lg">
+<!-- Left: Sidebar / Metadata -->
+<div class="col-span-1 lg:col-span-4 space-y-stack-md lg:pr-8 border-b lg:border-b-0 lg:border-r border-border-subtle pb-8 lg:pb-0 fade-in-up">
+<h2 class="font-label-mono text-label-caps text-primary tracking-widest mb-stack-lg">
+                        SYS_INFO // 01
+                    </h2>
+<!-- Technical Chips Container -->
+<div class="space-y-4">
+<div class="bg-surface-container-low/30 border border-border-subtle rounded-lg p-4 backdrop-blur-sm">
+<span class="block font-label-mono text-[10px] text-text-muted mb-2">CURRENT_STACK</span>
+<div class="flex flex-wrap gap-2"><div class="flex flex-col gap-2 w-full"> <div class="flex justify-between items-center"> <span class="font-label-mono text-label-caps text-primary">Python &amp; ML</span> <span class="font-label-mono text-[9px] text-text-muted">TensorFlow / PyTorch</span> </div> <div class="flex justify-between items-center"> <span class="font-label-mono text-label-caps text-primary">React &amp; RN</span> <span class="font-label-mono text-[9px] text-text-muted">Frontend / Mobile</span> </div> <div class="flex justify-between items-center"> <span class="font-label-mono text-label-caps text-primary">Node.js</span> <span class="font-label-mono text-[9px] text-text-muted">Express / APIs</span> </div> <div class="flex justify-between items-center"> <span class="font-label-mono text-label-caps text-primary">MongoDB</span> <span class="font-label-mono text-[9px] text-text-muted">Database</span> </div> </div></div>
+</div>
+<div class="bg-surface-container-low/30 border border-border-subtle rounded-lg p-4 backdrop-blur-sm flex justify-between items-center">
+<span class="font-label-mono text-[10px] text-text-muted">LOC</span>
+<span class="font-label-mono text-label-caps text-primary">BMU / INDIA</span>
+</div>
+<div class="bg-surface-container-low/30 border border-border-subtle rounded-lg p-4 backdrop-blur-sm flex justify-between items-center">
+<span class="font-label-mono text-[10px] text-text-muted">STATUS</span>
+<span class="font-label-mono text-label-caps text-primary flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                STUDYING &amp; BUILDING
+                            </span>
+</div>
+</div>
+</div>
+<!-- Right: Narrative Content -->
+<div class="col-span-1 lg:col-span-8 flex flex-col justify-center py-8 lg:py-0 pl-0 lg:pl-8 fade-in-up delay-100">
+<h3 class="font-headline-lg text-headline-lg text-primary mb-stack-md">
+                        THE_ENGINEERING_MINDSET
+                    </h3>
+<div class="space-y-6 font-body-lg text-body-lg text-text-muted max-w-2xl">
+<p class="">
+                            My journey at BML Munjal University has been driven by a passion for Artificial Intelligence and Full Stack development. I solve complex problems by building robust, intelligent applications that bridge the gap between algorithmic rigor and intuitive user experiences.
+                        </p>
+<p class="">
+                            The philosophy is simple: complexity should live in the architecture, not the user experience. By leveraging machine learning models, modern web frameworks, and scalable databases, I create software that adapts and performs effortlessly under pressure.
+                        </p>
+</div>
+<!-- Decorative elements -->
+<div class="mt-stack-lg flex items-center gap-4 opacity-50">
+<div class="h-px bg-border-subtle grow"></div>
+<span class="material-symbols-outlined text-sm">memory</span>
+<div class="h-px bg-border-subtle grow"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Simple Intersection Observer to trigger fade-in animations on scroll
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Initially pause animations for elements below the fold
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                // If element is somewhat down the page, pause its animation until scrolled
+                if(el.getBoundingClientRect().top > window.innerHeight * 0.8) {
+                     el.style.animationPlayState = 'paused';
+                     observer.observe(el);
+                }
+            });
+
+            // Initialize Three.js Scene
+            initThreeJS();
+        });
+
+        function initThreeJS() {
+            const container = document.getElementById('three-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            
+            // Camera setup
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            // Renderer setup
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Cap pixel ratio for performance
+            container.appendChild(renderer.domElement);
+
+            // Digital Architecture Network Configuration
+            const particleCount = 250;
+            const range = 60;
+            const maxConnectionDistance = 12;
+            
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const velocities = [];
+
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * range;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * range;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * range;
+                
+                velocities.push({
+                    x: (Math.random() - 0.5) * 0.05,
+                    y: (Math.random() - 0.5) * 0.05,
+                    z: (Math.random() - 0.5) * 0.05
+                });
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            // Nodes material
+            const material = new THREE.PointsMaterial({
+                color: 0xe2e2e2, // primary text color equivalent
+                size: 0.3,
+                transparent: true,
+                opacity: 0.8,
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            // Lines material and geometry
+            const lineMaterial = new THREE.LineBasicMaterial({
+                color: 0x6366f1, // indigo tint for tech feel
+                transparent: true,
+                opacity: 0.15
+            });
+            
+            const lineGeometry = new THREE.BufferGeometry();
+            // Pre-allocate large buffer for lines to avoid reallocation every frame
+            const maxLines = particleCount * particleCount / 2;
+            const linePositions = new Float32Array(maxLines * 6); 
+            lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+            lineGeometry.setDrawRange(0, 0);
+
+            const linesMesh = new THREE.LineSegments(lineGeometry, lineMaterial);
+            scene.add(linesMesh);
+
+            // Interaction state
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            const windowHalfX = container.clientWidth / 2;
+            const windowHalfY = container.clientHeight / 2;
+
+            container.addEventListener('mousemove', (event) => {
+                const rect = container.getBoundingClientRect();
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+                mouseX = (x - windowHalfX) * 0.05;
+                mouseY = (y - windowHalfY) * 0.05;
+            });
+
+            container.addEventListener('mouseleave', () => {
+                mouseX = 0;
+                mouseY = 0;
+            });
+
+            window.addEventListener('resize', () => {
+                if(container.clientWidth > 0) {
+                    camera.aspect = container.clientWidth / container.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                }
+            });
+            
+            // DOM Elements for Stats
+            const fpsEl = document.getElementById('stat-fps');
+            const vertEl = document.getElementById('stat-vert');
+            const xEl = document.getElementById('stat-x');
+            const yEl = document.getElementById('stat-y');
+            const zEl = document.getElementById('stat-z');
+
+            let lastTime = performance.now();
+            let frames = 0;
+
+            const animate = function () {
+                requestAnimationFrame(animate);
+
+                // Smooth camera movement based on mouse
+                targetX = mouseX * 0.5;
+                targetY = mouseY * 0.5;
+                camera.position.x += (targetX - camera.position.x) * 0.05;
+                camera.position.y += (-targetY - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                // Update particles
+                const posAttribute = geometry.attributes.position;
+                for (let i = 0; i < particleCount; i++) {
+                    posAttribute.array[i * 3] += velocities[i].x;
+                    posAttribute.array[i * 3 + 1] += velocities[i].y;
+                    posAttribute.array[i * 3 + 2] += velocities[i].z;
+
+                    // Boundary collision
+                    if (Math.abs(posAttribute.array[i * 3]) > range/2) velocities[i].x *= -1;
+                    if (Math.abs(posAttribute.array[i * 3 + 1]) > range/2) velocities[i].y *= -1;
+                    if (Math.abs(posAttribute.array[i * 3 + 2]) > range/2) velocities[i].z *= -1;
+                }
+                posAttribute.needsUpdate = true;
+
+                // Update connections
+                let vertexIndex = 0;
+                let connectionsCount = 0;
+
+                for (let i = 0; i < particleCount; i++) {
+                    for (let j = i + 1; j < particleCount; j++) {
+                        const dx = posAttribute.array[i * 3] - posAttribute.array[j * 3];
+                        const dy = posAttribute.array[i * 3 + 1] - posAttribute.array[j * 3 + 1];
+                        const dz = posAttribute.array[i * 3 + 2] - posAttribute.array[j * 3 + 2];
+                        const distSq = dx*dx + dy*dy + dz*dz;
+                        
+                        if (distSq < maxConnectionDistance * maxConnectionDistance) {
+                            linePositions[vertexIndex++] = posAttribute.array[i * 3];
+                            linePositions[vertexIndex++] = posAttribute.array[i * 3 + 1];
+                            linePositions[vertexIndex++] = posAttribute.array[i * 3 + 2];
+                            
+                            linePositions[vertexIndex++] = posAttribute.array[j * 3];
+                            linePositions[vertexIndex++] = posAttribute.array[j * 3 + 1];
+                            linePositions[vertexIndex++] = posAttribute.array[j * 3 + 2];
+                            
+                            connectionsCount++;
+                        }
+                    }
+                }
+                
+                lineGeometry.setDrawRange(0, connectionsCount * 2);
+                lineGeometry.attributes.position.needsUpdate = true;
+
+                // Subtle continuous rotation
+                scene.rotation.y += 0.001;
+                scene.rotation.x += 0.0005;
+
+                renderer.render(scene, camera);
+                
+                // Update UI Stats
+                frames++;
+                const time = performance.now();
+                if (time >= lastTime + 1000) {
+                    const fps = Math.round((frames * 1000) / (time - lastTime));
+                    if(fpsEl) fpsEl.innerText = `FPS: ${fps.toFixed(2)}`;
+                    frames = 0;
+                    lastTime = time;
+                    
+                    const totalVerts = particleCount + (connectionsCount * 2);
+                    if(vertEl) vertEl.innerText = `VERT_COUNT: ${totalVerts.toLocaleString()}`;
+                }
+                
+                // Update coordinates slowly to avoid thrashing DOM
+                if (frames % 10 === 0) {
+                    if(xEl) xEl.innerText = `X: ${camera.position.x.toFixed(2)}`;
+                    if(yEl) yEl.innerText = `Y: ${camera.position.y.toFixed(2)}`;
+                    if(zEl) zEl.innerText = `Z: ${camera.position.z.toFixed(2)}`;
+                }
+            };
+
+            animate();
+        }
+    </script>
+</body></html>
